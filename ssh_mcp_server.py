@@ -1273,7 +1273,7 @@ class SSHMCPServer:
                             },
                             "connection_name": {
                                 "type": "string",
-                                "description": "Optional active connection name override"
+                                "description": "Optional active connection name override. Defaults to the saved credential name."
                             },
                             "private_key_passphrase": {
                                 "type": "string",
@@ -1922,9 +1922,8 @@ class SSHMCPServer:
         """Connect using a saved credential entry."""
         connect_args: Dict[str, Any] = {
             "saved_credential_name": args["name"],
+            "connection_name": args.get("connection_name") or args["name"],
         }
-        if args.get("connection_name"):
-            connect_args["connection_name"] = args["connection_name"]
         if args.get("private_key_passphrase"):
             connect_args["private_key_passphrase"] = args["private_key_passphrase"]
         return await self._ssh_connect(connect_args)
